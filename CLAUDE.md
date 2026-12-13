@@ -53,6 +53,7 @@ Test accounts for `./tests` (`TEST_EMPLOYEE_A_*`, `TEST_EMPLOYEE_B_*`, `TEST_MAN
 ## Database files
 - `supabase/migrations/20261213190000_init_schema.sql`: tables, department seed, `is_manager()`, sign-up profile trigger, role and column protection triggers, `updated_at` trigger, explicit Data API grants, all RLS policies.
 - `supabase/migrations/20261213200000_revoke_extra_privileges.sql`: removes default TRUNCATE / REFERENCES / TRIGGER rights from `anon` and `authenticated`.
+- `supabase/migrations/20261213210000_seed_sample_use_cases.sql`: 12 sample use cases over all 5 departments, authored by the test employees and the demo manager (looked up by email; skips existing titles, so it is safe to re-run).
 
 ## Live services
 - Live app (Netlify, public, deploys `main`): https://ai-use-case-tracker-academy.netlify.app
