@@ -7,6 +7,7 @@ import LandingPage from './pages/LandingPage'
 import LoginPage from './pages/LoginPage'
 import SignupPage from './pages/SignupPage'
 import MyUseCasesPage from './pages/MyUseCasesPage'
+import UseCaseFormPage from './pages/UseCaseFormPage'
 import ReviewPage from './pages/ReviewPage'
 import DashboardPage from './pages/DashboardPage'
 import NotFoundPage from './pages/NotFoundPage'
@@ -27,6 +28,8 @@ export default function App() {
         <Route path="login" element={<PublicOnly><LoginPage /></PublicOnly>} />
         <Route path="signup" element={<PublicOnly><SignupPage /></PublicOnly>} />
         <Route path="my-use-cases" element={<ProtectedRoute><MyUseCasesPage /></ProtectedRoute>} />
+        <Route path="my-use-cases/new" element={<ProtectedRoute><UseCaseFormPage /></ProtectedRoute>} />
+        <Route path="my-use-cases/:id/edit" element={<ProtectedRoute><UseCaseFormPage /></ProtectedRoute>} />
         <Route path="review" element={<ProtectedRoute requiredRole="manager"><ReviewPage /></ProtectedRoute>} />
         <Route path="dashboard" element={<ProtectedRoute requiredRole="manager"><DashboardPage /></ProtectedRoute>} />
         <Route path="*" element={<NotFoundPage />} />
