@@ -12,7 +12,7 @@ Full requirements: `_specs/00-project-overview.md`. Feature specs: `_specs/<feat
 ## Folder structure (target; update as it grows)
 ```
 .claude/commands/spec.md      /spec command: creates branch + feature spec
-.claude/skills/<name>/SKILL.md  custom skills
+.claude/skills/<name>/SKILL.md  custom skills; new-dashboard-card: how to add a dashboard number that matches the data
 _specs/                       project overview, template, one spec per feature
 supabase/migrations/          all SQL: schema, triggers, functions, RLS, seed
 src/main.jsx, src/App.jsx     entry point and routes
@@ -21,11 +21,12 @@ src/lib/config.js             GitHub URL, demo manager credentials, roles
 src/lib/auth.js               pure helpers: sign-up validation/payload, route access, auth error text
 src/lib/constants.js          AI_TOOLS, STATUSES, status badge colours (single source for every screen)
 src/lib/useCases.js           ALL use case / department queries + form validation; every function takes the Supabase client first
+src/lib/dashboard.js          dashboard query + computeDashboardStats (pure; hours count only status In use)
 src/context/AuthContext.jsx   session + profile (role) for the whole app; useAuth()
 src/pages/                    one file per route
-src/components/               shared UI (Layout, Header, Footer, ProtectedRoute, LoginForm, UseCaseCard, ReviewCard)
+src/components/               shared UI (Layout, Header, Footer, ProtectedRoute, LoginForm, UseCaseCard, ReviewCard, StatCard)
 netlify.toml                  Netlify build settings
-tests/                        Vitest tests; *.live.test.js run against live Supabase (skip without .env.local); tests/helpers/live.js logs in test users
+tests/                        Vitest tests; *.live.test.js run against live Supabase (skip without .env.local); tests/helpers/live.js logs in test users; test files run one at a time (shared test accounts)
 public/_redirects             /* /index.html 200
 ```
 
