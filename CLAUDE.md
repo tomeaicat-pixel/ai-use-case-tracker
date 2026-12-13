@@ -24,7 +24,7 @@ src/lib/useCases.js           ALL use case / department queries + form validatio
 src/lib/dashboard.js          dashboard query + computeDashboardStats (pure; hours count only status In use)
 src/context/AuthContext.jsx   session + profile (role) for the whole app; useAuth()
 src/pages/                    one file per route
-src/components/               shared UI (Layout, Header, Footer, ProtectedRoute, LoginForm, UseCaseCard, ReviewCard, StatCard)
+src/components/               shared UI (Layout, Header, Footer, ProtectedRoute, LoginForm, UseCaseCard, ReviewCard, StatCard, PasswordInput)
 netlify.toml                  Netlify build settings
 tests/                        Vitest tests; *.live.test.js run against live Supabase (skip without .env.local); tests/helpers/live.js logs in test users; test files run one at a time (shared test accounts)
 public/_redirects             /* /index.html 200
