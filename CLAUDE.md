@@ -40,6 +40,10 @@ Migrations: paste the file from `supabase/migrations/` into the Supabase SQL edi
 
 ## Environment
 `.env` (git-ignored) holds `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`. `.env.example` lists the names with no values.
+Test accounts for `./tests` (`TEST_EMPLOYEE_A_*`, `TEST_EMPLOYEE_B_*`, `TEST_MANAGER_*`) go in `.env.local` (git-ignored). Tests use the anon key only.
+
+## Database files
+- `supabase/migrations/20261213190000_init_schema.sql`: tables, department seed, `is_manager()`, sign-up profile trigger, role and column protection triggers, `updated_at` trigger, all RLS policies.
 
 ## Rules for Claude Code
 1. **Spec first.** Every feature starts with `/spec <idea>`, which creates the branch `claude/feature/<slug>` and `_specs/<slug>.md`. No feature code until the user approves the spec. Implement only what the spec says; propose spec changes instead of drifting.
