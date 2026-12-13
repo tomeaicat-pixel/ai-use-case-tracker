@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
 import { buildSignupPayload, friendlyAuthError, MIN_PASSWORD_LENGTH, validateSignup } from '../lib/auth'
+import PasswordInput from '../components/PasswordInput'
 
 const inputClass =
   'mt-1 block w-full rounded-md border bg-white px-3 py-2 text-slate-900 shadow-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200'
@@ -99,9 +100,8 @@ export default function SignupPage() {
           />
         </Field>
         <Field id="password" label={`Password (at least ${MIN_PASSWORD_LENGTH} characters)`} error={errors.password}>
-          <input
+          <PasswordInput
             id="password"
-            type="password"
             autoComplete="new-password"
             value={values.password}
             onChange={update('password')}
