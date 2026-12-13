@@ -111,6 +111,19 @@ export async function deleteUseCase(client, id) {
 
 const REVIEW_COLUMNS = `${USE_CASE_COLUMNS}, profiles(full_name)`
 
+/**
+ * Review filters from the page address. Unknown values mean "all".
+ * `departments` is the list from listDepartments.
+ */
+export function readReviewFilters(searchParams, departments = []) {
+  const status = searchParams.get('status') ?? ''
+  const departmentId = searchParams.get('department') ?? ''
+  return {
+    status: STATUSES.includes(status) ? status : '',
+    departmentId: departments.some((department) => department.id === departmentId) ? departmentId : '',
+  }
+}
+
 /** All use cases (managers only, enforced by RLS), newest first, with author names. */
 export async function listAllUseCases(client, { status = '', departmentId = '' } = {}) {
   let query = client.from('use_cases').select(REVIEW_COLUMNS).order('created_at', { ascending: false })
