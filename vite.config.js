@@ -10,6 +10,8 @@ export default defineConfig({
     include: ['tests/**/*.test.{js,jsx}'],
     // The database tests talk to the live Supabase project.
     testTimeout: 20000,
+    // Live suites share test accounts, so files run one at a time.
+    fileParallelism: false,
     hookTimeout: 30000,
   },
 })
