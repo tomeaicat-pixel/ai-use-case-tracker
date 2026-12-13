@@ -19,6 +19,7 @@ that skill (the course requires one custom skill, used at least once).
   - Hours count only use cases with status In use. Counts include every status unless a card says otherwise.
 - **Cards (top row)**
   - Total hours saved per week (In use only), with the number of In use use cases underneath.
+  - Average hours per In use use case (total In use hours ÷ In use use cases; 0 when none). Added in `dashboard-average-card`.
   - Total number of use cases.
   - One card per status (Idea, Testing, In use, Rejected) with its count, coloured like the status badges. A status with
     no use cases shows 0.

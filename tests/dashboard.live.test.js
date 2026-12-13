@@ -35,6 +35,8 @@ describe.skipIf(!liveReady)('Dashboard against the live database', () => {
       .filter((row) => row.status === 'In use')
       .reduce((sum, row) => sum + Number(row.hours_saved_per_week), 0)
     expect(stats.totalHoursInUse).toBeCloseTo(direct, 2)
+    const inUseCount = useCases.filter((row) => row.status === 'In use').length
+    expect(stats.averageHoursInUse).toBeCloseTo(inUseCount ? direct / inUseCount : 0, 2)
     expect(Object.values(stats.byStatus).reduce((sum, n) => sum + n, 0)).toBe(stats.totalUseCases)
     expect(useCases.some((row) => row.id === useCase.id)).toBe(true)
   })

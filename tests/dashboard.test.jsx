@@ -61,6 +61,13 @@ describe('computeDashboardStats', () => {
     expect(stats.tools[0].hours).toBe(5.5)
   })
 
+  it('averages hours per In use use case', () => {
+    // (2 + 1.5 + 4 + 0) / 4 In use = 7.5 / 4 = 1.875 -> 1.88; Testing 10 and Rejected 20 excluded
+    expect(stats.averageHoursInUse).toBe(1.88)
+    expect(computeDashboardStats([row('Testing', 'Claude', 5, 'd-it')], departments).averageHoursInUse).toBe(0)
+    expect(computeDashboardStats([], departments).averageHoursInUse).toBe(0)
+  })
+
   it('adds decimals exactly', () => {
     const exact = computeDashboardStats([row('In use', 'Other', 0.1, 'd-it'), row('In use', 'Other', 0.2, 'd-it')], departments)
     expect(exact.totalHoursInUse).toBe(0.3)
@@ -75,6 +82,9 @@ describe('dashboard page', () => {
     expect(within(totals).getByText('7.5')).toBeInTheDocument()
     expect(within(totals).getByText('From 4 use cases with status In use')).toBeInTheDocument()
     expect(within(totals).getByText('7')).toBeInTheDocument()
+    // Average card: 1.88 formatted with one decimal
+    expect(within(totals).getByText('Average hours per In use use case')).toBeInTheDocument()
+    expect(within(totals).getByText('1.9')).toBeInTheDocument()
 
     const departmentTable = screen.getByRole('region', { name: 'Hours saved per week by department' })
     const hrRow = within(departmentTable).getByRole('row', { name: /HR/ })
