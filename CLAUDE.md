@@ -23,7 +23,7 @@ src/lib/constants.js          AI_TOOLS, STATUSES, status badge colours (single s
 src/lib/useCases.js           ALL use case / department queries + form validation; every function takes the Supabase client first
 src/context/AuthContext.jsx   session + profile (role) for the whole app; useAuth()
 src/pages/                    one file per route
-src/components/               shared UI (Layout, Header, Footer, ProtectedRoute, LoginForm)
+src/components/               shared UI (Layout, Header, Footer, ProtectedRoute, LoginForm, UseCaseCard, ReviewCard)
 netlify.toml                  Netlify build settings
 tests/                        Vitest tests; *.live.test.js run against live Supabase (skip without .env.local); tests/helpers/live.js logs in test users
 public/_redirects             /* /index.html 200
@@ -61,7 +61,7 @@ Test accounts for `./tests` (`TEST_EMPLOYEE_A_*`, `TEST_EMPLOYEE_B_*`, `TEST_MAN
 - Supabase project ref: `ckcbegdvhbdnxmocvzzy` (URL `https://ckcbegdvhbdnxmocvzzy.supabase.co`). Email confirmation is off. API access to new tables is NOT granted automatically: every new table needs explicit `grant` statements in its migration.
 
 ## Routes
-`/` landing + log-in form (public) · `/login` · `/signup` (logged-out only) · `/my-use-cases`, `/my-use-cases/new`, `/my-use-cases/:id/edit` (logged in, own rows only) · `/review`, `/dashboard` (managers; `ProtectedRoute requiredRole="manager"`) · `*` not found.
+`/` landing + log-in form (public) · `/login` · `/signup` (logged-out only) · `/my-use-cases`, `/my-use-cases/new`, `/my-use-cases/:id/edit` (logged in, own rows only) · `/review` (filters in the address: `?status=…&department=<id>`), `/dashboard` (managers; `ProtectedRoute requiredRole="manager"`) · `*` not found.
 
 ## Rules for Claude Code
 1. **Spec first.** Every feature starts with `/spec <idea>`, which creates the branch `claude/feature/<slug>` and `_specs/<slug>.md`. No feature code until the user approves the spec. Implement only what the spec says; propose spec changes instead of drifting.
