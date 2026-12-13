@@ -17,11 +17,16 @@ export function DashboardView({ stats }) {
         </p>
       )}
 
-      <section aria-label="Totals" className="grid gap-4 sm:grid-cols-2">
+      <section aria-label="Totals" className="grid gap-4 sm:grid-cols-3">
         <StatCard
           label="Hours saved per week"
           value={formatHours(stats.totalHoursInUse)}
           hint={`From ${stats.inUseCount} use ${stats.inUseCount === 1 ? 'case' : 'cases'} with status In use`}
+        />
+        <StatCard
+          label="Average hours per In use use case"
+          value={formatHours(stats.averageHoursInUse)}
+          hint="Total In use hours ÷ In use use cases"
         />
         <StatCard label="Use cases" value={stats.totalUseCases} hint="All statuses" />
       </section>

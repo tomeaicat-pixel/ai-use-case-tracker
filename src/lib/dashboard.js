@@ -62,10 +62,15 @@ export function computeDashboardStats(useCases = [], departments = []) {
     (a, b) => b.count - a.count || AI_TOOLS.indexOf(a.tool) - AI_TOOLS.indexOf(b.tool),
   )
 
+  const inUseCount = byStatus[COUNTED_STATUS]
+  const totalHoursInUse = useCases.reduce((sum, row) => add(sum, hoursOf(row)), 0)
+
   return {
     totalUseCases: useCases.length,
-    inUseCount: byStatus[COUNTED_STATUS],
-    totalHoursInUse: useCases.reduce((sum, row) => add(sum, hoursOf(row)), 0),
+    inUseCount,
+    totalHoursInUse,
+    // Two decimals here; formatHours shows one on screen. 0 when nothing is In use.
+    averageHoursInUse: inUseCount ? Math.round((totalHoursInUse / inUseCount) * 100) / 100 : 0,
     byStatus,
     hoursByDepartment,
     tools,
