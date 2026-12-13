@@ -19,11 +19,13 @@ src/main.jsx, src/App.jsx     entry point and routes
 src/lib/supabase.js           the single Supabase client (anon key only)
 src/lib/config.js             GitHub URL, demo manager credentials, roles
 src/lib/auth.js               pure helpers: sign-up validation/payload, route access, auth error text
+src/lib/constants.js          AI_TOOLS, STATUSES, status badge colours (single source for every screen)
+src/lib/useCases.js           ALL use case / department queries + form validation; every function takes the Supabase client first
 src/context/AuthContext.jsx   session + profile (role) for the whole app; useAuth()
 src/pages/                    one file per route
 src/components/               shared UI (Layout, Header, Footer, ProtectedRoute, LoginForm)
 netlify.toml                  Netlify build settings
-tests/                        Vitest tests, one or more files per feature
+tests/                        Vitest tests; *.live.test.js run against live Supabase (skip without .env.local); tests/helpers/live.js logs in test users
 public/_redirects             /* /index.html 200
 ```
 
@@ -52,13 +54,14 @@ Test accounts for `./tests` (`TEST_EMPLOYEE_A_*`, `TEST_EMPLOYEE_B_*`, `TEST_MAN
 - `supabase/migrations/20261213200000_revoke_extra_privileges.sql`: removes default TRUNCATE / REFERENCES / TRIGGER rights from `anon` and `authenticated`.
 
 ## Live services
+- Live app (Netlify, public, deploys `main`): https://ai-use-case-tracker-academy.netlify.app
 - GitHub: https://github.com/tomeaicat-pixel/ai-use-case-tracker (public)
 - Demo manager (shown on the log-in page on purpose): see `DEMO_MANAGER` in `src/lib/config.js`. Role set to `manager` in the SQL editor.
 - Test employees `test.employee.a@example.com` (Sales) and `test.employee.b@example.com` (HR); passwords only in `.env.local`.
 - Supabase project ref: `ckcbegdvhbdnxmocvzzy` (URL `https://ckcbegdvhbdnxmocvzzy.supabase.co`). Email confirmation is off. API access to new tables is NOT granted automatically: every new table needs explicit `grant` statements in its migration.
 
 ## Routes
-`/` landing + log-in form (public) · `/login` · `/signup` (logged-out only) · `/my-use-cases` (logged in) · `/review`, `/dashboard` (managers; `ProtectedRoute requiredRole="manager"`) · `*` not found.
+`/` landing + log-in form (public) · `/login` · `/signup` (logged-out only) · `/my-use-cases`, `/my-use-cases/new`, `/my-use-cases/:id/edit` (logged in, own rows only) · `/review`, `/dashboard` (managers; `ProtectedRoute requiredRole="manager"`) · `*` not found.
 
 ## Rules for Claude Code
 1. **Spec first.** Every feature starts with `/spec <idea>`, which creates the branch `claude/feature/<slug>` and `_specs/<slug>.md`. No feature code until the user approves the spec. Implement only what the spec says; propose spec changes instead of drifting.
@@ -69,4 +72,5 @@ Test accounts for `./tests` (`TEST_EMPLOYEE_A_*`, `TEST_EMPLOYEE_B_*`, `TEST_MAN
 6. One branch per feature (`claude/feature/<slug>`), merged to `main` through a GitHub PR. `main` must always build and deploy. The working tree must be clean before running `/spec`.
 7. Small commits with messages that say what changed. Never commit `.env`.
 8. Before finishing a feature: tests from the spec's Testing Guidelines exist in `./tests` and pass, `npm run build` passes, the acceptance criteria are checked, and this file is updated if structure or commands changed.
-9. Keep it simple: plain React state and supabase-js queries, no extra state libraries. Cards and tables over charts.
+9. Screens never query Supabase directly: add a function to `src/lib/useCases.js` and call it with `supabase`. Never send `status`, `manager_comment` or `user_id` from an employee form.
+10. Keep it simple: plain React state and supabase-js queries, no extra state libraries. Cards and tables over charts.
