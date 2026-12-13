@@ -256,7 +256,20 @@ create trigger set_updated_at
 
 
 -- -----------------------------------------------------------------------------
--- 8. Row Level Security
+-- 8. Table privileges for the Data API
+--    The project does not grant API access to new tables automatically, so we
+--    grant only what the app needs. RLS (below) then limits the rows.
+-- -----------------------------------------------------------------------------
+
+grant usage on schema public to anon, authenticated;
+
+grant select                         on public.departments to anon, authenticated;
+grant select, update                 on public.profiles    to authenticated;
+grant select, insert, update, delete on public.use_cases   to authenticated;
+
+
+-- -----------------------------------------------------------------------------
+-- 9. Row Level Security
 --    No policy for an action = that action is denied.
 -- -----------------------------------------------------------------------------
 
