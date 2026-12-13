@@ -1,3 +1,4 @@
+// @vitest-environment node
 // Database permission tests for _specs/database-schema-rls.md
 //
 // These run against the real Supabase project with the anon key only, logged in
