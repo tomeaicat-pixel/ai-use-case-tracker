@@ -15,9 +15,14 @@ Full requirements: `_specs/00-project-overview.md`. Feature specs: `_specs/<feat
 .claude/skills/<name>/SKILL.md  custom skills
 _specs/                       project overview, template, one spec per feature
 supabase/migrations/          all SQL: schema, triggers, functions, RLS, seed
-src/lib/supabase.js           the single Supabase client
+src/main.jsx, src/App.jsx     entry point and routes
+src/lib/supabase.js           the single Supabase client (anon key only)
+src/lib/config.js             GitHub URL, demo manager credentials, roles
+src/lib/auth.js               pure helpers: sign-up validation/payload, route access, auth error text
+src/context/AuthContext.jsx   session + profile (role) for the whole app; useAuth()
 src/pages/                    one file per route
-src/components/               shared UI
+src/components/               shared UI (Layout, Header, Footer, ProtectedRoute, LoginForm)
+netlify.toml                  Netlify build settings
 tests/                        Vitest tests, one or more files per feature
 public/_redirects             /* /index.html 200
 ```
@@ -48,7 +53,12 @@ Test accounts for `./tests` (`TEST_EMPLOYEE_A_*`, `TEST_EMPLOYEE_B_*`, `TEST_MAN
 
 ## Live services
 - GitHub: https://github.com/tomeaicat-pixel/ai-use-case-tracker (public)
+- Demo manager (shown on the log-in page on purpose): see `DEMO_MANAGER` in `src/lib/config.js`. Role set to `manager` in the SQL editor.
+- Test employees `test.employee.a@example.com` (Sales) and `test.employee.b@example.com` (HR); passwords only in `.env.local`.
 - Supabase project ref: `ckcbegdvhbdnxmocvzzy` (URL `https://ckcbegdvhbdnxmocvzzy.supabase.co`). Email confirmation is off. API access to new tables is NOT granted automatically: every new table needs explicit `grant` statements in its migration.
+
+## Routes
+`/` landing + log-in form (public) · `/login` · `/signup` (logged-out only) · `/my-use-cases` (logged in) · `/review`, `/dashboard` (managers; `ProtectedRoute requiredRole="manager"`) · `*` not found.
 
 ## Rules for Claude Code
 1. **Spec first.** Every feature starts with `/spec <idea>`, which creates the branch `claude/feature/<slug>` and `_specs/<slug>.md`. No feature code until the user approves the spec. Implement only what the spec says; propose spec changes instead of drifting.
